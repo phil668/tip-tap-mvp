@@ -18,6 +18,7 @@ import { getExtensions } from '../extensions'
 import EditorHeader from './editor-header.vue'
 import AiConversation from './ai-conversation.vue'
 import exampleMd from './example.md?raw'
+import html from './2025_8_13.html?raw'
 
 const editor = ref<Editor | null>(null)
 
@@ -26,20 +27,21 @@ function initEditor() {
     extensions: getExtensions(),
   })
   editor.value.commands.setECharts()
-  editor.value.commands.setX6OrgChart({
-    data: {
-      id: '1',
-      name: '张三',
-      title: 'CEO',
-      department: '管理层',
-      childrem: [],
-    },
-    width: '100%',
-    height: '600px',
-  })
-  const end = editor.value.state.doc.content.size
-  editor.value.commands.setTextSelection(end)
-  editor.value.commands.insertContent('\n' + exampleMd)
+  // editor.value.commands.setX6OrgChart({
+  //   data: {
+  //     id: '1',
+  //     name: '张三',
+  //     title: 'CEO',
+  //     department: '管理层',
+  //     childrem: [],
+  //   },
+  //   width: '100%',
+  //   height: '600px',
+  // })
+  // const end = editor.value.state.doc.content.size
+  // editor.value.commands.setTextSelection(end)
+  // editor.value.commands.insertContent('\n' + exampleMd)
+  editor.value.commands.setContent(html)
 }
 
 onMounted(() => {

@@ -1,0 +1,112 @@
+<h1>Building AFFiNE Desktop Client App</h1>
+<h2>组织架构图</h2>
+<div
+  class="x6-org-chart-wrapper"
+  data-type="x6-org-chart"
+  data-org-chart-data='{"id":"1","name":"张三","title":"CEO","department":"管理层","childrem":[]}'
+  data-org-chart-layout="TB"
+  data-org-chart-width="100%"
+  data-org-chart-height="600px"
+></div>
+<h2>折线图</h2>
+<div class="echarts-wrapper" theme="default" width="100%" height="400px" data-type="echarts"></div>
+<blockquote>
+  <p><strong>Warning</strong>:</p>
+  <p>
+    This document is not guaranteed to be up-to-date. If you find any outdated information, please
+    feel free to open an issue or submit a PR.
+  </p>
+</blockquote>
+<h2>Table of Contents</h2>
+<ul class="tight" data-tight="true">
+  <li>
+    <p>
+      <a target="_blank" rel="noopener noreferrer nofollow" href="#prerequisites">Prerequisites</a>
+    </p>
+  </li>
+  <li>
+    <p>
+      <a target="_blank" rel="noopener noreferrer nofollow" href="#development">Development</a>
+    </p>
+  </li>
+  <li>
+    <p>
+      <a target="_blank" rel="noopener noreferrer nofollow" href="#build">Build</a>
+    </p>
+  </li>
+  <li>
+    <p>
+      <a target="_blank" rel="noopener noreferrer nofollow" href="#ci">CI</a>
+    </p>
+  </li>
+</ul>
+<h2>Things you may need to know before getting started</h2>
+<p>
+  Building the desktop client app for the moment is a bit more complicated than building the web
+  app. The client right now is an Electron app that wraps the prebuilt web app, with parts of the
+  native modules written in Rust, which means we have the following source modules to build a
+  desktop client app:
+</p>
+<ol class="tight" data-tight="true">
+  <li>
+    <p><code>packages/frontend/core</code>: the web app</p>
+  </li>
+  <li>
+    <p>
+      <code>packages/frontend/native</code>: the native modules written in Rust (mostly the sqlite
+      bindings)
+    </p>
+  </li>
+  <li>
+    <p>
+      <code>packages/frontend/electron</code>: the Electron app (containing main &amp; helper
+      process, and the electron entry point in <code>packages/frontend/electron-renderer</code>)
+    </p>
+  </li>
+</ol>
+<p>
+  #3 is dependent on #1 and #2, and relies on electron-forge to make the final app &amp; installer.
+  To get a deep understanding of how the desktop client app is built, you may want to read the
+  workflow file in
+  <a
+    target="_blank"
+    rel="noopener noreferrer nofollow"
+    href="/.github/workflows/release-desktop.yml"
+    >release-desktop.yml</a
+  >.
+</p>
+<p>
+  Due to
+  <a
+    target="_blank"
+    rel="noopener noreferrer nofollow"
+    href="https://github.com/yarnpkg/berry/issues/4804"
+    >some limitations of Electron builder</a
+  >, you may need to have two separate yarn config for building the core and the desktop client app:
+</p>
+<ol class="tight" data-tight="true">
+  <li><p>build frontend (with default yarn settings)</p></li>
+  <li><p>build electron (reinstall with hoisting off)</p></li>
+</ol>
+<p>We will explain the steps in the following sections.</p>
+<h2>Prerequisites</h2>
+<p>
+  Before you start building AFFiNE Desktop Client Application, please following the same steps in
+  <a target="_blank" rel="noopener noreferrer nofollow" href="./BUILDING.md#prerequisites"
+    >BUILDING#Prerequisites</a
+  >
+  to install Node.js and Rust.
+</p>
+<p>
+  On Windows, you must enable symbolic links this code repo. See
+  <a target="_blank" rel="noopener noreferrer nofollow" href="./BUILDING.md#Windows">#### Windows</a
+  >.
+</p>
+<h2>Build, package &amp; make the desktop client app</h2>
+<blockquote>
+  <p>
+    repos/AFFiNE/.github/workflows/release-desktop.yml contains real order to build the desktop
+    client app, but here we will explain the steps in a more detailed way. Up-to date.
+  </p>
+</blockquote>
+<p></p>
